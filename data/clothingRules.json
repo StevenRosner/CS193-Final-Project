@@ -1,37 +1,51 @@
 
 {
+    
     "temperatureRules": [
-        {
-            "minTemp": -100,
-            "maxTemp": 32,
-            "minUpperWarmth": 7,
-            "minLowerWarmth": 2
-        },
-        {
-            "minTemp": 33,
-            "maxTemp": 50,
-            "minUpperWarmth": 5,
-            "minLowerWarmth": 2
-        },
-        {
-            "minTemp": 51,
-            "maxTemp": 65,
-            "minUpperWarmth": 3,
-            "minLowerWarmth": 1
-        },
-        {
-            "minTemp": 66,
-            "maxTemp": 80,
-            "minUpperWarmth": 1,
-            "minLowerWarmth": 1
-        },
-        {
-            "minTemp": 81,
-            "maxTemp": 150,
-            "minUpperWarmth": 1,
-            "minLowerWarmth": 1
-        }
+    {
+        "minTemp": -100,
+        "maxTemp": 32,
+        "minUpperWarmth": 6,
+        "minLowerWarmth": 2
+    },
+    {
+        "minTemp": 33,
+        "maxTemp": 40,
+        "minUpperWarmth": 4,
+        "minLowerWarmth": 2
+    },
+    {
+        "minTemp": 41,
+        "maxTemp": 50,
+        "minUpperWarmth": 3,
+        "minLowerWarmth": 2
+    },
+    {
+        "minTemp": 51,
+        "maxTemp": 60,
+        "minUpperWarmth": 3,
+        "minLowerWarmth": 2
+    },
+    {
+        "minTemp": 61,
+        "maxTemp": 69,
+        "minUpperWarmth": 2,
+        "minLowerWarmth": 1
+    },
+    {
+        "minTemp": 70,
+        "maxTemp": 80,
+        "minUpperWarmth": 1,
+        "minLowerWarmth": 1
+    },
+    {
+        "minTemp": 81,
+        "maxTemp": 150,
+        "minUpperWarmth": 1,
+        "minLowerWarmth": 1
+    }
     ],
+
 
     "weatherRules": [
         {
@@ -42,7 +56,7 @@
         },
         {
             "condition": "snow",
-            "upperRainProtection": true,
+            "upperRainProtection": false,
             "additionalUpperWarmth": 1,
             "accessories": ["Gloves", "Winter hat"]
         },
@@ -61,7 +75,8 @@
             "layers": 1,
             "warmth": 1,
             "priority": 1,
-            "rainProtection": false
+            "rainProtection": false,
+            "baseLayer": true
         },
         {
             "name": "Crewneck",
@@ -69,7 +84,8 @@
             "layers": 1,
             "warmth": 2,
             "priority": 1,
-            "rainProtection": false
+            "rainProtection": false,
+            "baseLayer": true
         },
         {
             "name": "Hoodie",
@@ -77,7 +93,8 @@
             "layers": 1,
             "warmth": 3,
             "priority": 2,
-            "rainProtection": false
+            "rainProtection": false,
+            "baseLayer": false
         },
         {
             "name": "Winter coat",
@@ -85,7 +102,8 @@
             "layers": 1,
             "warmth": 4,
             "priority": 3,
-            "rainProtection": true
+            "rainProtection": false,
+            "baseLayer": false
         },
         {
             "name": "Rain jacket",
@@ -93,7 +111,8 @@
             "layers": 1,
             "warmth": 1,
             "priority": 3,
-            "rainProtection": true
+            "rainProtection": true,
+            "baseLayer": false
         },
         {
             "name": "Shorts",
@@ -101,7 +120,8 @@
             "layers": 1,
             "warmth": 1,
             "priority": 1,
-            "rainProtection": false
+            "rainProtection": false,
+            "baseLayer": true
         },
         {
             "name": "Pants",
@@ -109,7 +129,8 @@
             "layers": 1,
             "warmth": 2,
             "priority": 1,
-            "rainProtection": false
+            "rainProtection": false,
+            "baseLayer": true
         }
     ]
 }

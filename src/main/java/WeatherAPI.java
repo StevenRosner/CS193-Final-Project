@@ -35,9 +35,24 @@ public class WeatherAPI {
         // get response from request
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
         // any code but 200 is a failure
-        if (response.statusCode() != 200) {
-            throw new IOException("Weather API Request failed. Status code: " + response.statusCode());
+        int status = response.statusCode();
+
+        if (status == 404) {
+            throw new IllegalArgumentException("Location not found.");
+
+        } else if (status == 401 || status == 403) {
+            throw new IllegalStateException("Invalid API key.");
+
+        } else if (status == 429) {
+            throw new IOException("API request limit reached. Try again later.");
+
+        } else if (status >= 500) {
+            throw new IOException("Weather service is currently unavailable.");
+
+        } else if (status != 200) {
+            throw new IOException("Weather request failed. Status code: " + status);
         }
+
         // start parsing json response into variables
         JsonObject json = JsonParser.parseString(response.body()).getAsJsonObject();
 

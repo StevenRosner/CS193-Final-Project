@@ -43,6 +43,7 @@ public class OutfitDatabase {
         private int warmth;
         private int priority;
         private boolean rainProtection;
+        private boolean baseLayer;
 
         public String getName() {
             return name;
@@ -66,6 +67,10 @@ public class OutfitDatabase {
 
         public boolean hasRainProtection() {
             return rainProtection;
+        }
+
+        public boolean isBaseLayer() {
+            return baseLayer;
         }
     }
 
