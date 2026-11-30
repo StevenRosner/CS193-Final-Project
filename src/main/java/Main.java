@@ -5,6 +5,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import com.google.gson.JsonSyntaxException;
 
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+
 public class Main {
 
     void main() {
@@ -15,6 +21,7 @@ public class Main {
         // Get and validate location
 
         WeatherData weather = null;
+        String apiLocation = "";
 
         while (weather == null) {
 
@@ -31,12 +38,12 @@ public class Main {
                 continue;
             }
 
-            location += ",US";
+            apiLocation = location + ",US";
 
             IO.println("\nFetching weather data...");
 
             try {
-                weather = WeatherAPI.getCurrentWeather(location);
+                weather = WeatherAPI.getCurrentWeather(apiLocation);
 
             } catch (IllegalArgumentException e) {
                 IO.println("Error: Location not found. Check your spelling.");
@@ -107,5 +114,119 @@ public class Main {
         }
 
         IO.println("========================================");
+
+        // ask to check at certain time of day
+
+        // Ask whether the user wants to schedule another weather check
+        String scheduleChoice = "";
+
+        while (!scheduleChoice.equalsIgnoreCase("y")
+                && !scheduleChoice.equalsIgnoreCase("n")) {
+
+            scheduleChoice = IO.readln(
+                    "\nSchedule another weather check? (y/n): ").trim();
+
+            if (!scheduleChoice.equalsIgnoreCase("y")
+                    && !scheduleChoice.equalsIgnoreCase("n")) {
+                IO.println("Please enter y or n.");
+            }
+        }
+
+        if (scheduleChoice.equalsIgnoreCase("n")) {
+            IO.println("Finished. Have a great day!");
+            return;
+        }
+
+        // Get the scheduled time
+        LocalTime scheduledTime = null;
+
+        DateTimeFormatter timeFormat = DateTimeFormatter.ofPattern("HH:mm");
+
+        while (scheduledTime == null) {
+
+            try {
+                String input = IO.readln(
+                        "Enter the time for the weather check (HH:mm, 24-hour format): ");
+
+                scheduledTime = LocalTime.parse(input.trim(), timeFormat);
+
+            } catch (DateTimeParseException e) {
+                IO.println("Invalid time. Example: 07:30 or 15:45.");
+            }
+        }
+
+        // Determine when the scheduled check should happen
+        LocalDateTime now = LocalDateTime.now();
+
+        LocalDateTime scheduledDateTime = now.toLocalDate().atTime(scheduledTime);
+
+        // If the time has passed, schedule it for tomorrow
+        if (!scheduledDateTime.isAfter(now)) {
+            scheduledDateTime = scheduledDateTime.plusDays(1);
+        }
+
+        long waitMillis = Duration.between(
+                LocalDateTime.now(), scheduledDateTime).toMillis();
+
+        DateTimeFormatter displayFormat = DateTimeFormatter.ofPattern("MMM d 'at' h:mm a");
+
+        IO.println("\nWeather check scheduled for "
+                + scheduledDateTime.format(displayFormat));
+
+        IO.println("Keep the application running.");
+        IO.println("Press Ctrl+C to stop.");
+
+        // Wait until the scheduled time
+        try {
+            Thread.sleep(waitMillis);
+
+            IO.println("\nScheduled weather check starting...");
+
+            WeatherData updatedWeather = WeatherAPI.getCurrentWeather(apiLocation);
+
+            ArrayList<String> updatedOutfit = OutfitRecommender.recommendOutfit(updatedWeather, database);
+
+            // Check whether a valid outfit was generated
+            if (updatedOutfit == null || updatedOutfit.isEmpty()
+                    || updatedOutfit.contains("No temperature rule found.")) {
+
+                IO.println("Could not generate an updated outfit.");
+                return;
+            }
+
+            // Compare the new recommendation with the original
+            if (updatedOutfit.equals(outfit)) {
+
+                IO.println("\nNo outfit changes detected.");
+
+            } else {
+
+                IO.println("\nNew outfit recommendation!");
+
+                IO.println("\nPrevious outfit:");
+                for (String item : outfit) {
+                    IO.println("- " + item);
+                }
+
+                IO.println("\nUpdated outfit:");
+                for (String item : updatedOutfit) {
+                    IO.println("- " + item);
+                }
+            }
+
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            IO.println("\nScheduled weather check stopped.");
+
+        } catch (IllegalArgumentException e) {
+            IO.println("Weather update failed: " + e.getMessage());
+
+        } catch (IllegalStateException e) {
+            IO.println("Configuration error: " + e.getMessage());
+
+        } catch (IOException e) {
+            IO.println("Weather update failed: " + e.getMessage());
+        }
+
     }
 }
