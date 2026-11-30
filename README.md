@@ -252,7 +252,7 @@ No outfit changes detected.
 
 ## Demo
 
-[Watch the video walkthrough](PASTE_VIDEO_LINK_HERE)
+[Watch the video walkthrough](https://drive.google.com/file/d/1ufz-oo3hVaRc69KHTd2i9MKC0RFaeLKL/view?usp=sharing)
 
 ## Notes and Limitations
 
